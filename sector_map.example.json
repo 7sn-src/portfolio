@@ -1,0 +1,13 @@
+{
+  "_comment": "Copy to data/sector_map.json and VERIFY each entry against a source you trust (GICS-style sectors). Only the 7 configured sectors map to a strategy; anything else stays unclassified until you use /risk classify.",
+  "AAPL": "Technology",
+  "MSFT": "Technology",
+  "NVDA": "Technology",
+  "AVGO": "Technology",
+  "MU": "Technology",
+  "JPM": "Financials",
+  "RTX": "Industrials",
+  "LLY": "Healthcare",
+  "WMT": "Consumer Staples",
+  "KO": "Consumer Staples"
+}

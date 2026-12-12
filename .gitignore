@@ -1,3 +1,13 @@
-dist/
-node_modules/
-.DS_Store
+.env
+.env.*
+!.env.example
+*.db
+*.db-wal
+*.db-shm
+data/*
+browser_profile/
+reports/
+__pycache__/
+*.pyc
+.venv/
+!data/.gitkeep
