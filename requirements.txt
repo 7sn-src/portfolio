@@ -1,7 +1,0 @@
-discord.py>=2.4,<3
-python-dotenv>=1.0
-playwright>=1.45
-beautifulsoup4>=4.12
-tzdata>=2024.1          # timezone data (required on Windows)
-lxml>=5.0               # optional: recovers complete entries from damaged feeds
-openpyxl>=3.1           # optional: Excel reports and reading .xlsx exports
