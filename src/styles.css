@@ -229,7 +229,8 @@ section { scroll-margin-top: var(--bar); }
 }
 
 .tagline { display: flex; flex-wrap: wrap; font-size: 0.9375rem; font-weight: 500; }
-.tagline span + span::before {
+/* The visible divider between tags. A hidden comma (.sr) sits between them for screen readers. */
+.tagline .sr + span::before {
   content: ''; display: inline-block;
   width: 1px; height: 0.9em; margin: 0 0.8em;
   background: currentColor; opacity: 0.45; vertical-align: -0.1em;

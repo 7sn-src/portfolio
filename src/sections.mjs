@@ -48,7 +48,7 @@ function picture(path, alt, label) {
 
 // ---------- hero ----------
 
-export function hero(site, { achievements, cvFile }) {
+export function hero(site, { achievements, cvFile, firstId }) {
   const tags = (site.tagline || []).filter(has);
   const photoFile = file(site.photo, 'Photo');
   const photo = photoFile
@@ -62,17 +62,19 @@ export function hero(site, { achievements, cvFile }) {
     <h1 class="name" id="name"><span class="name-in">${inline(site.name)}</span></h1>
     <div class="hero-row">
       <div class="hero-meta">
-        ${tags.length ? `<p class="tagline">${tags.map((t) => `<span>${inline(t)}</span>`).join('')}</p>` : ''}
+        ${tags.length ? `<p class="tagline">${tags.map((t) => `<span>${inline(t)}</span>`).join('<span class="sr">, </span>')}</p>` : ''}
         ${has(site.location) ? `<p class="where">${inline(site.location)}</p>` : ''}
       </div>
       ${has(site.intro) ? `<div class="hero-intro"><p>${inline(site.intro)}</p></div>` : ''}
       <p class="actions">
-        <a class="button" href="${achievements ? '#achievements' : '#about'}">Explore my achievements</a>
+        ${achievements
+          ? '<a class="button" href="#achievements">Explore my achievements</a>'
+          : firstId ? `<a class="button" href="#${esc(firstId)}">Read more</a>` : ''}
         ${cvFile ? `<a class="button plain" href="${cvHref}"${cvAttrs}>View my CV<span class="sr"> (opens in a new tab)</span></a>` : ''}
       </p>
       ${photo}
     </div>
-    <a class="scroll-cue" href="#about"><span>Scroll</span></a>
+    ${firstId ? `<a class="scroll-cue" href="#${esc(firstId)}"><span>Scroll</span></a>` : ''}
   </div>
 </section>`;
 }
