@@ -3,7 +3,7 @@
 //   node build.mjs --examples  build and also show entries marked "example": true
 //   node build.mjs --strict    build, then fail if any placeholder or problem is left
 import { rmSync, mkdirSync, cpSync, copyFileSync, writeFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, basename } from 'node:path';
 import { ROOT, state, readJson, file } from './src/lib.mjs';
 import { fontFaces, renderPage, favicon } from './src/page.mjs';
 import * as s from './src/sections.mjs';
@@ -32,7 +32,7 @@ const parts = [
 ].filter(Boolean);
 
 // The hero is rendered separately because it isn't in the navigation.
-const hero = s.hero(site, { achievements: Boolean(achievements), cvFile });
+const hero = s.hero(site, { achievements: Boolean(achievements), cvFile, firstId: parts[0]?.id });
 
 const fonts = fontFaces();
 const ogFile = file(site.ogImage, 'Link preview image') || file(site.photo, 'Photo');
@@ -49,8 +49,10 @@ writeFileSync(join(dist, 'favicon.svg'), favicon(site.name));
 writeFileSync(join(dist, '.nojekyll'), '');
 copyFileSync(join(ROOT, 'src', 'styles.css'), join(dist, 'styles.css'));
 copyFileSync(join(ROOT, 'src', 'script.js'), join(dist, 'script.js'));
-cpSync(join(ROOT, 'assets'), join(dist, 'assets'), { recursive: true });
-if (existsSync(join(ROOT, 'cv'))) cpSync(join(ROOT, 'cv'), join(dist, 'cv'), { recursive: true });
+// .gitkeep files only hold empty folders in git; they don't belong on the site.
+const noKeep = { recursive: true, filter: (from) => basename(from) !== '.gitkeep' };
+cpSync(join(ROOT, 'assets'), join(dist, 'assets'), noKeep);
+if (existsSync(join(ROOT, 'cv'))) cpSync(join(ROOT, 'cv'), join(dist, 'cv'), noKeep);
 
 // ---------- report ----------
 const out = [`Built ${parts.length} sections into dist/`];
