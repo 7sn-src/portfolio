@@ -10,17 +10,17 @@
   "location": "",
   "photo": "",
   "photoAlt": "[[ Describe the photo in a few words, e.g. 'Portrait of Your Name' ]]",
-  "url": "",
+  "url": "https://7sn-src.github.io/portfolio/",
   "description": "",
   "ogImage": "",
   "cv": "cv/cv.pdf",
   "cvNote": "",
   "cvUpdated": "",
-  "contactIntro": "[[ One line about what you're happy to be contacted about. ]]",
+  "contactIntro": "I'm looking for an internship. For now, you can find me on GitHub.",
   "contact": {
     "email": "",
     "linkedin": "",
-    "github": "",
+    "github": "https://github.com/7sn-src",
     "other": []
   }
 }
