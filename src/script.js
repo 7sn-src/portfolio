@@ -6,11 +6,16 @@
   const nav = document.getElementById('site-nav');
 
   // ---------- mobile menu ----------
+  // While the menu sheet covers the page, the content behind it is taken out of
+  // the tab order (inert) so keyboard users stay inside the menu.
+  const behind = [document.querySelector('main'), document.querySelector('.site-footer')].filter(Boolean);
   function setMenu(open) {
     rail.classList.toggle('open', open);
     button.setAttribute('aria-expanded', String(open));
     button.textContent = open ? 'Close' : 'Menu';
     document.body.classList.toggle('lock', open);
+    behind.forEach((el) => { el.inert = open; });
+    if (open) nav.querySelector('a')?.focus();
   }
   button.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'));
   nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
@@ -50,7 +55,7 @@
           if (!link) continue;
           if (entry.isIntersecting) {
             links.forEach((a) => a.removeAttribute('aria-current'));
-            link.setAttribute('aria-current', 'true');
+            link.setAttribute('aria-current', 'location');
           } else if (link.hasAttribute('aria-current')) {
             link.removeAttribute('aria-current');
           }
